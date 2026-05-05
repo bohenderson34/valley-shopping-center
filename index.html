@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Valley Shopping Center · 4551–4701 Mack Rd, Sacramento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#003F2D;
+    --green-2:#17251F;
+    --green-3:#1a4f3a;
+    --sage:#cad1c3;
+    --cream:#f7f4ed;
+    --paper:#fbfaf6;
+    --ink:#0e1411;
+    --muted:#5d6660;
+    --rule:#d9d3c4;
+    --accent:#c2884a;
+    --bad:#a83a2a;
+    --good:#2e6f4a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11"}
+  a{color:inherit}
+  h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:500;letter-spacing:-0.01em;margin:0}
+  h1{font-size:clamp(40px,5vw,72px);line-height:0.98}
+  h2{font-size:clamp(28px,3vw,42px);line-height:1.05}
+  h3{font-size:22px;line-height:1.15}
+  p{line-height:1.55;color:#243029}
+  .mono{font-family:'JetBrains Mono',monospace;font-feature-settings:"tnum"}
+  .num{font-family:'Fraunces',serif;font-variant-numeric:tabular-nums;font-weight:500}
+
+  /* === Top bar === */
+  .topbar{position:sticky;top:0;z-index:50;background:var(--green);color:var(--cream);border-bottom:1px solid #00261a}
+  .topbar-inner{max-width:1400px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:24px}
+  .brand{display:flex;align-items:center;gap:14px;font-family:'Fraunces',serif;font-size:18px;letter-spacing:0.02em}
+  .brand .dot{width:10px;height:10px;background:var(--accent);border-radius:50%}
+  .brand small{display:block;font-family:'Inter';font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;opacity:0.65;font-weight:500;margin-top:2px}
+  .topbar .meta{margin-left:auto;display:flex;gap:28px;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;opacity:0.85}
+  .topbar .meta b{display:block;font-size:13px;letter-spacing:0;text-transform:none;font-weight:600;opacity:1;margin-top:2px}
+
+  /* === Tabs === */
+  .tabs{position:sticky;top:60px;z-index:40;background:var(--paper);border-bottom:1px solid var(--rule)}
+  .tabs-inner{max-width:1400px;margin:0 auto;padding:0 28px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .tabs-inner::-webkit-scrollbar{display:none}
+  .tab{padding:18px 18px 16px;font-size:13.5px;font-weight:500;color:var(--muted);border:none;background:none;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;font-family:'Inter';display:flex;gap:10px;align-items:baseline;letter-spacing:0.01em;transition:color .15s}
+  .tab .n{font-family:'JetBrains Mono';font-size:10.5px;color:var(--muted);opacity:0.7}
+  .tab:hover{color:var(--ink)}
+  .tab.active{color:var(--ink);border-bottom-color:var(--green)}
+  .tab.active .n{color:var(--green);opacity:1}
+
+  /* === Layout === */
+  main{max-width:1400px;margin:0 auto;padding:48px 28px 96px}
+  .panel{display:none;animation:fade .3s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .eyebrow{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .lead{font-size:18px;line-height:1.55;color:#2a342f;max-width:72ch}
+
+  /* === Hero === */
+  .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start;padding:0 0 36px;border-bottom:1px solid var(--rule)}
+  .hero h1{margin-top:18px}
+  .hero h1 em{font-style:italic;color:var(--green-3)}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .hs{background:var(--paper);padding:22px}
+  .hs .k{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .hs .v{font-family:'Fraunces';font-size:34px;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}
+  .hs .sub{font-size:12px;color:var(--muted);margin-top:6px}
+
+  /* === Hero image / map === */
+  .hero-visual{position:relative;background:linear-gradient(135deg,#1a4f3a,#003F2D);border-radius:4px;aspect-ratio:4/3;overflow:hidden;color:var(--cream)}
+  .hero-visual svg{position:absolute;inset:0;width:100%;height:100%}
+  .pin{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(194,136,74,0.25),0 0 0 24px rgba(194,136,74,0.12)}
+  .pin::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--cream)}
+  .hv-overlay{position:absolute;left:0;right:0;bottom:0;padding:18px 22px;background:linear-gradient(to top,rgba(0,0,0,0.5),transparent);display:flex;justify-content:space-between;align-items:end;font-size:12px;letter-spacing:0.04em}
+  .hv-overlay b{font-family:'Fraunces';font-size:18px;font-weight:500;display:block}
+
+  /* === Section blocks === */
+  .section{padding:56px 0;border-bottom:1px solid var(--rule)}
+  .section:last-child{border-bottom:none}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+  /* === Tables === */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font-weight:600;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);background:var(--cream);border-bottom:1px solid var(--rule)}
+  tr.totals td{font-weight:600;background:#f0ece0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+  td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;font-family:'JetBrains Mono';font-size:12.5px}
+  tr.highlight{background:#fff8e8}
+  tr.highlight td{font-weight:600}
+
+  /* === Cards === */
+  .card{background:var(--paper);border:1px solid var(--rule);padding:24px;border-radius:2px}
+  .card.dark{background:var(--green);color:var(--cream);border-color:var(--green-2)}
+  .card.dark .eyebrow{color:#a8b8b0}
+  .card.dark p{color:#d8e0db}
+  .stat{padding:20px 0;border-top:1px solid var(--rule)}
+  .stat:first-child{border-top:none;padding-top:0}
+  .stat .k{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .stat .v{font-family:'Fraunces';font-size:30px;margin-top:6px;line-height:1.05;font-variant-numeric:tabular-nums}
+  .stat .sub{font-size:12px;color:var(--muted);margin-top:4px}
+
+  .pill{display:inline-block;padding:4px 10px;border:1px solid var(--rule);border-radius:999px;font-size:11px;letter-spacing:0.06em;color:var(--muted)}
+  .pill.green{background:var(--green);color:var(--cream);border-color:var(--green)}
+  .pill.amber{background:#fff1d6;color:#7a4a00;border-color:#e9d0a3}
+
+  /* === Bars === */
+  .bar-row{display:grid;grid-template-columns:170px 1fr 60px;align-items:center;gap:16px;padding:9px 0;font-size:13px}
+  .bar-track{height:14px;background:var(--cream);border:1px solid var(--rule);position:relative;border-radius:1px}
+  .bar-fill{height:100%;background:var(--green);position:relative}
+  .bar-fill.subj{background:var(--accent)}
+
+  /* Site plan / floorplan */
+  .siteplan{background:#eee5cf;border:1px solid var(--rule);aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:2px}
+  .siteplan svg{position:absolute;inset:0;width:100%;height:100%}
+
+  /* utility */
+  .row{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+  .sp-50{height:50px}
+  .sp-32{height:32px}
+  .sp-20{height:20px}
+  .rule{height:1px;background:var(--rule);margin:32px 0}
+  .small{font-size:11.5px;color:var(--muted);line-height:1.5}
+
+  /* Big price band */
+  .priceband{background:var(--green);color:var(--cream);padding:36px 32px;border-radius:2px;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:32px;align-items:center;margin:24px 0}
+  .priceband .lbl{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;opacity:0.7;font-weight:600}
+  .priceband .big{font-family:'Fraunces';font-size:48px;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+  .priceband .med{font-family:'Fraunces';font-size:28px;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+
+  /* Comp table tweaks */
+  table.comps td{font-size:12.5px;padding:10px 12px}
+  table.comps td.tenants{color:var(--muted);font-size:11.5px;line-height:1.4}
+  .status{display:inline-block;padding:2px 8px;border-radius:2px;font-size:10.5px;letter-spacing:0.08em;font-weight:600;text-transform:uppercase}
+  .status.sold{background:var(--green);color:var(--cream)}
+  .status.active{background:#e6dfd0;color:var(--ink)}
+  .status.uc{background:#c2884a;color:#fff}
+
+  /* People */
+  .person{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--rule)}
+  .person:first-of-type{border-top:none}
+  .avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#1a4f3a,#003F2D);color:var(--cream);display:grid;place-items:center;font-family:'Fraunces';font-size:22px}
+  .person .name{font-family:'Fraunces';font-size:18px}
+  .person .title{font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .person .contact{font-size:12px;color:var(--muted);margin-top:6px;font-family:'JetBrains Mono'}
+
+  /* Process steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--rule)}
+  .step{padding:24px;border-right:1px solid var(--rule);position:relative}
+  .step:last-child{border-right:none}
+  .step .ph{font-family:'Fraunces';font-size:48px;color:var(--accent);line-height:1}
+  .step h4{font-family:'Fraunces';font-size:20px;margin:8px 0 4px}
+  .step .wks{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:14px}
+  .step ul{margin:0;padding-left:18px;font-size:13px;color:#2c3530}
+  .step li{margin-bottom:6px}
+
+  ul.clean{list-style:none;padding:0;margin:0}
+  ul.clean li{padding:10px 0;border-top:1px solid var(--rule);font-size:14px;display:flex;gap:14px}
+  ul.clean li:first-child{border-top:none}
+  ul.clean li::before{content:"";flex-shrink:0;width:6px;height:6px;background:var(--accent);border-radius:50%;margin-top:8px}
+
+  /* Footer */
+  footer{background:var(--green-2);color:#a8b8b0;padding:48px 28px;font-size:12px;text-align:center}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr}
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+    .priceband{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}
+    .step{border-right:none;border-bottom:1px solid var(--rule)}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>VALLEY SHOPPING CENTER<small>CBRE Capital Markets · Confidential Broker Opinion of Value for Citivest Commercial</small></div>
+    </div>
+    <div class="meta">
+      <div>Listing<b>May 2026</b></div>
+      <div>Submarket<b>South Sacramento</b></div>
+      <div>List Range<b>$16.89M – $18.83M</b></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <div class="tabs-inner">
+    <button class="tab active" data-tab="overview"><span class="n">01</span>Overview</button>
+    <button class="tab" data-tab="property"><span class="n">02</span>Property</button>
+    <button class="tab" data-tab="valuation"><span class="n">03</span>Valuation</button>
+    <button class="tab" data-tab="cashflow"><span class="n">04</span>Cash Flow & NOI</button>
+    <button class="tab" data-tab="rentroll"><span class="n">05</span>Rent Roll</button>
+    <button class="tab" data-tab="comps"><span class="n">06</span>Comparables</button>
+    <button class="tab" data-tab="strategy"><span class="n">07</span>Strategy</button>
+    <button class="tab" data-tab="market"><span class="n">08</span>Market</button>
+    <button class="tab" data-tab="team"><span class="n">09</span>Team</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="panel active" id="overview">
+  <div style="padding:32px 0 24px">
+    <div style="background:#000;border-radius:2px;overflow:hidden;position:relative;margin-bottom:36px">
+      <img src="images/aerial.png" alt="Valley Shopping Center aerial" style="display:block;width:100%;height:auto"/>
+      <div style="position:absolute;left:0;right:0;bottom:0;padding:18px 24px;background:linear-gradient(to top,rgba(0,0,0,0.75),transparent);color:#f7f4ed;display:flex;justify-content:space-between;align-items:end;font-size:13px">
+        <div><b style="font-family:Fraunces;font-size:22px;font-weight:500">4551–4701 Mack Rd · Sacramento, CA 95823</b><div style="opacity:0.85;margin-top:4px">±96,091 SF · Food 4 Less Anchored · ±14.03 Acres</div></div>
+        <div style="text-align:right"><b style="font-family:Fraunces;font-size:22px;font-weight:500">29,775 CPD</b><div style="opacity:0.85;margin-top:4px">Mack Rd · Franklin Blvd</div></div>
+      </div>
+    </div>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Capital Markets · Confidential Broker Opinion of Value · Prepared for Citivest Commercial</div>
+        <h1>A stabilized, <em>grocery&#8209;anchored</em> infill retail center on Sacramento's Mack Road corridor.</h1>
+        <p class="lead" style="margin-top:24px">Valley Shopping Center is a ±96,091 SF retail center anchored by Food 4 Less on a ±14.03&#8209;acre parcel at 4551–4701 Mack Rd. 93.2% occupied with a 6.50&#8209;year WALT, the property is offered free and clear of financing in a supply-constrained South Sacramento trade area of 176,651 residents within three miles.</p>
+        <div class="row" style="margin-top:24px">
+          <span class="pill green">Food 4 Less Anchored</span>
+          <span class="pill">93.2% Occupied</span>
+          <span class="pill">Debt Free</span>
+          <span class="pill">±14.03 Acres</span>
+          <span class="pill">WALT 6.50 Yrs</span>
+        </div>
+      </div>
+      <div>
+        <div class="hero-stats">
+          <div class="hs"><div class="k">Total GLA</div><div class="v">96,091</div><div class="sub">Square Feet</div></div>
+          <div class="hs"><div class="k">Year 1 NOI</div><div class="v">$1.22M</div><div class="sub">$12.74 PSF · FY27</div></div>
+          <div class="hs"><div class="k">Year 1 Cap</div><div class="v">6.75%</div><div class="sub">at $18.14M list</div></div>
+          <div class="hs"><div class="k">Land</div><div class="v">14.03</div><div class="sub">Acres · Zoning C2</div></div>
+          <div class="hs"><div class="k">Parking</div><div class="v">~696</div><div class="sub">Spaces · 7.24/1,000 SF</div></div>
+          <div class="hs"><div class="k">WALT</div><div class="v">6.50</div><div class="sub">Years remaining</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suggested list price band -->
+  <div class="section">
+    <div class="eyebrow">Preliminary Valuation · All Cash</div>
+    <h2 style="margin-top:8px">Suggested List Price Range</h2>
+    <p class="lead" style="margin-top:14px">CBRE anticipates the investment marketplace will value Valley Shopping Center between <b>$175.73 – $196.00 PSF</b>. Our recommended list point is anchored at $188.74 PSF on Year 1 NOI, balancing yield, mark-to-market upside, and the property's "tweener" price point.</p>
+
+    <div class="priceband">
+      <div>
+        <div class="lbl">Recommended Pricing</div>
+        <div class="big">$18,136,601</div>
+        <div style="opacity:0.75;margin-top:6px;font-size:13px">$188.74 PSF · WALT 6.50 Yrs</div>
+      </div>
+      <div>
+        <div class="lbl">Year 1 Cap Rate</div>
+        <div class="med">6.75%</div>
+        <div style="opacity:0.75;margin-top:6px;font-size:13px">FY27 Sep-26 → Aug-27</div>
+      </div>
+      <div>
+        <div class="lbl">Year 1 NOI</div>
+        <div class="med">$1,224,221</div>
+        <div style="opacity:0.75;margin-top:6px;font-size:13px">$12.74 PSF</div>
+      </div>
+      <div>
+        <div class="lbl">All-Cash IRR · 10 yr</div>
+        <div class="med">10.89%</div>
+        <div style="opacity:0.75;margin-top:6px;font-size:13px">Equity multiple 2.34×</div>
+      </div>
+    </div>
+
+    <table style="margin-top:24px">
+      <thead><tr>
+        <th>Purchase Price</th><th class="r">$/PSF</th><th class="r">Year 1 Cap</th><th class="r">3-Yr Avg Cap</th><th class="r">5-Yr Avg Cap</th><th class="r">All-Cash IRR</th><th class="r">5-Yr Cash Yld</th><th class="r">Equity Multiple</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>$18,834,000</td><td class="r">$196.00</td><td class="r">6.50%</td><td class="r">7.26%</td><td class="r">7.69%</td><td class="r">10.36%</td><td class="r">6.93%</td><td class="r">2.25×</td></tr>
+        <tr class="highlight"><td>$18,136,601 <span class="pill amber" style="margin-left:6px">Recommended</span></td><td class="r">$188.74</td><td class="r">6.75%</td><td class="r">7.51%</td><td class="r">7.99%</td><td class="r">10.89%</td><td class="r">7.20%</td><td class="r">2.34×</td></tr>
+        <tr><td>$17,489,000</td><td class="r">$182.00</td><td class="r">7.00%</td><td class="r">7.79%</td><td class="r">8.28%</td><td class="r">11.41%</td><td class="r">7.47%</td><td class="r">2.43×</td></tr>
+        <tr><td>$16,886,000</td><td class="r">$175.73</td><td class="r">7.25%</td><td class="r">8.06%</td><td class="r">8.58%</td><td class="r">11.92%</td><td class="r">7.73%</td><td class="r">2.51×</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:16px">All purchase prices reflect real estate taxes reassessed at the target price of $18,137,000. Based on 96,091 SF. Residual value calculated using a 7.00% residual cap rate and 3.00% cost of sale (net residual $301 PSF).</p>
+  </div>
+
+  <!-- Highlights -->
+  <div class="section">
+    <h2>Investment Highlights</h2>
+    <div class="grid-3" style="margin-top:28px">
+      <div class="card">
+        <div class="eyebrow">01 · Anchor</div>
+        <h3 style="margin-top:8px">Food 4 Less Grocery Anchor</h3>
+        <p>Subsidiary of The Kroger Co. (NYSE: KR). 56.2% of GLA on a long-term lease through 2034 with a 2029 option, providing necessity-based traffic and stabilized income.</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">02 · Location</div>
+        <h3 style="margin-top:8px">Prime Mack Road Corridor</h3>
+        <p>29,775 cars/day at the intersection. South Sacramento's primary retail spine, shadow-anchored by Quick Quack, Dutch Bros, Taco Bell, McDonald's, BWW, and Teriyaki Madness.</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">03 · Density</div>
+        <h3 style="margin-top:8px">176,651 Residents · 3 Miles</h3>
+        <p>Dense, infill trade area. 394,869 residents within 5 miles. Average 5-mile household income of $105,687 and 3.4-person average household size.</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">04 · Capital Structure</div>
+        <h3 style="margin-top:8px">Debt-Free Asset</h3>
+        <p>Offered free and clear of financing. Attracts the widest investor pool and lets a buyer customize debt — 55% LTV financing available at 5.75% interest, 30-yr amort.</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">05 · Upside</div>
+        <h3 style="margin-top:8px">18.3% Below-Market Rents</h3>
+        <p>Existing rents sit -18.29% below market. Built-in lease bumps and turnover create a 5.48% NOI CAGR over the 10-year hold, expanding cap rates to 8.20% by Year 3.</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow">06 · Barriers</div>
+        <h3 style="margin-top:8px">Supply-Constrained Submarket</h3>
+        <p>Sacramento MSA is hungry for quality grocery-anchored inventory. Limited infill sites available for new development create high barriers and protect long-term occupancy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROPERTY ============ -->
+<section class="panel" id="property">
+  <div class="eyebrow">Property Summary</div>
+  <h1 style="margin-top:14px">4551–4701 Mack Road</h1>
+  <p class="lead" style="margin-top:18px">A ±96,091 SF grocery-anchored neighborhood center on a ±14.03-acre infill parcel at the heavily trafficked intersection of Mack Road and Franklin Boulevard.</p>
+
+  <div class="sp-32"></div>
+
+  <div class="grid-2">
+    <div>
+      <div class="siteplan" style="aspect-ratio:auto">
+        <img src="images/siteplan.png" alt="Valley Shopping Center site plan" style="display:block;width:100%;height:auto"/>
+      </div>
+      <p class="small" style="margin-top:12px">Pad sites shown dashed are not-a-part of this offering but provide significant cross-shopping traffic to center tenants.</p>
+    </div>
+
+    <div>
+      <table>
+        <tbody>
+          <tr><td>Address</td><td class="r">4551–4701 Mack Rd</td></tr>
+          <tr><td></td><td class="r">Sacramento, CA 95823</td></tr>
+          <tr><td>APN</td><td class="r">118-0062-026</td></tr>
+          <tr><td>Property Type</td><td class="r">Grocery-Anchored Retail</td></tr>
+          <tr><td>Total GLA</td><td class="r">±96,091 SF</td></tr>
+          <tr><td>Vacant SF (5/1/26)</td><td class="r">6,541 SF</td></tr>
+          <tr><td>Occupancy</td><td class="r">93.19%</td></tr>
+          <tr><td>Land Area</td><td class="r">±14.03 Acres</td></tr>
+          <tr><td>Year Built</td><td class="r">1980</td></tr>
+          <tr><td>Zoning</td><td class="r">C2</td></tr>
+          <tr><td>Parking</td><td class="r">~696 Spaces (7.24 / 1,000 SF)</td></tr>
+          <tr><td>Traffic Counts</td><td class="r">29,775 CPD @ Mack Rd</td></tr>
+          <tr><td>WALT Remaining</td><td class="r">6.50 Years</td></tr>
+          <tr><td>WALT Lapsed</td><td class="r">7.89 Years</td></tr>
+          <tr><td>WALT From Inception</td><td class="r">14.39 Years</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <h2>Major Area Amenities</h2>
+  <p class="lead" style="margin-top:14px">Exceptional shadow-anchoring by national brands generates significant additional traffic and cross-shopping for center tenants.</p>
+  <div class="grid-4" style="margin-top:24px">
+    <div class="card"><div class="eyebrow">F&B</div><h3 style="margin-top:6px">Dutch Bros Coffee</h3><p style="font-size:13px">Pad on-site (NAP)</p></div>
+    <div class="card"><div class="eyebrow">QSR</div><h3 style="margin-top:6px">Taco Bell</h3><p style="font-size:13px">Pad on-site (NAP)</p></div>
+    <div class="card"><div class="eyebrow">QSR</div><h3 style="margin-top:6px">McDonald's</h3><p style="font-size:13px">Pad on-site (NAP)</p></div>
+    <div class="card"><div class="eyebrow">F&B</div><h3 style="margin-top:6px">Buffalo Wild Wings</h3><p style="font-size:13px">Pad on-site (NAP)</p></div>
+    <div class="card"><div class="eyebrow">Service</div><h3 style="margin-top:6px">Quick Quack Car Wash</h3><p style="font-size:13px">Ground lease (NAP)</p></div>
+    <div class="card"><div class="eyebrow">F&B</div><h3 style="margin-top:6px">Teriyaki Madness</h3><p style="font-size:13px">Pad on-site (NAP)</p></div>
+    <div class="card"><div class="eyebrow">Telecom</div><h3 style="margin-top:6px">New Cingular / AT&T</h3><p style="font-size:13px">Cell tower lease</p></div>
+    <div class="card"><div class="eyebrow">Education</div><h3 style="margin-top:6px">Green Education Foundation</h3><p style="font-size:13px">Long-term tenant</p></div>
+  </div>
+
+  <div class="rule"></div>
+
+  <h2>Property Photography</h2>
+  <p class="lead" style="margin-top:14px">Storefront, anchor, in-line shops, and shadow-anchor pads.</p>
+  <div style="margin-top:24px;display:flex;justify-content:center">
+    <div style="border:1px solid var(--rule);background:var(--cream);padding:8px;border-radius:2px;max-width:520px;width:100%">
+      <img src="images/photos.png" alt="Valley Shopping Center photo collage" style="display:block;width:100%;height:auto;border-radius:2px"/>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALUATION ============ -->
+<section class="panel" id="valuation">
+  <div class="eyebrow">Section 03</div>
+  <h1 style="margin-top:14px">Preliminary Valuation</h1>
+  <p class="lead" style="margin-top:18px">Investors will triangulate value by comparing the Year 1 cap rate with the leveraged cash-on-cash return and the residual land value. CBRE expects pricing within the range of <b>6.50% – 7.25% Year 1 cap</b>, with the recommended list point at <b>6.75% / $188.74 PSF</b> on Year 1 NOI of <b>$1,224,221</b>.</p>
+
+  <div class="sp-32"></div>
+
+  <div class="grid-2">
+    <div class="card dark">
+      <div class="eyebrow">All-Cash Returns</div>
+      <h2 style="color:var(--cream);margin-top:6px">Unleveraged Summary</h2>
+      <div class="stat" style="border-color:#274838"><div class="k">Recommended Price</div><div class="v">$18,136,601</div><div class="sub">$188.74 PSF</div></div>
+      <div class="stat" style="border-color:#274838"><div class="k">Year 1 Cap Rate</div><div class="v">6.75%</div><div class="sub">Mark-to-market 8.24% · -18.29% below market</div></div>
+      <div class="stat" style="border-color:#274838"><div class="k">Year 1 NOI</div><div class="v">$1,224,221</div><div class="sub">$12.74 PSF</div></div>
+      <div class="stat" style="border-color:#274838"><div class="k">All-Cash IRR (10 Yr)</div><div class="v">10.89%</div><div class="sub">Equity multiple 2.34×</div></div>
+      <div class="stat" style="border-color:#274838"><div class="k">5-Year Avg Cash Yield</div><div class="v">7.20%</div><div class="sub">Year 1 cash return 6.64%</div></div>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Leveraged · 55% LTV</div>
+      <h2 style="margin-top:6px">Debt Structure</h2>
+      <div class="stat"><div class="k">Initial Loan Funding</div><div class="v">$9,975,130</div><div class="sub">55% LTV · 1.00% origination fee</div></div>
+      <div class="stat"><div class="k">Initial Equity</div><div class="v">$8,261,222</div><div class="sub">w/ loan fees included</div></div>
+      <div class="stat"><div class="k">Interest Rate</div><div class="v">5.75%</div><div class="sub">Fixed · 30-yr amort · 10-yr term</div></div>
+      <div class="stat"><div class="k">Leveraged IRR</div><div class="v">14.90%</div><div class="sub">Equity multiple 3.25× · DY 12.17%</div></div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <h2>Sensitivity Across the Suggested Range</h2>
+  <p class="lead" style="margin-top:14px">Year 1 cap rates and yields move ~25 bps per pricing tier. Leveraged figures reflect financing at 55% LTV / 5.75% / 30-yr amort with a 1.00% loan fee.</p>
+
+  <table style="margin-top:24px">
+    <thead><tr>
+      <th>Price</th><th class="r">$/PSF</th><th class="r">All-Cash IRR</th><th class="r">Y1 Cap</th><th class="r">Y3 Cap</th><th class="r">5-Yr Avg Cap</th><th class="r">Lev'd IRR</th><th class="r">Loan Amount</th><th class="r">Equity</th><th class="r">Debt Yld</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>$18,834,000</td><td class="r">$196.00</td><td class="r">10.36%</td><td class="r">6.50%</td><td class="r">7.89%</td><td class="r">7.69%</td><td class="r">14.00%</td><td class="r">$10,359,000</td><td class="r">$8,579,000</td><td class="r">11.72%</td></tr>
+      <tr class="highlight"><td>$18,136,601</td><td class="r">$188.74</td><td class="r">10.89%</td><td class="r">6.75%</td><td class="r">8.20%</td><td class="r">7.99%</td><td class="r">14.90%</td><td class="r">$9,975,000</td><td class="r">$8,261,000</td><td class="r">12.17%</td></tr>
+      <tr><td>$17,489,000</td><td class="r">$182.00</td><td class="r">11.41%</td><td class="r">7.00%</td><td class="r">8.50%</td><td class="r">8.28%</td><td class="r">15.77%</td><td class="r">$9,619,000</td><td class="r">$7,966,000</td><td class="r">12.62%</td></tr>
+      <tr><td>$16,886,000</td><td class="r">$175.73</td><td class="r">11.92%</td><td class="r">7.25%</td><td class="r">8.80%</td><td class="r">8.58%</td><td class="r">16.61%</td><td class="r">$9,287,000</td><td class="r">$7,691,000</td><td class="r">13.07%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="rule"></div>
+
+  <h2>NOI Walk · Year 1 vs. Mark-to-Market</h2>
+  <table style="margin-top:24px">
+    <thead><tr>
+      <th>Line Item</th>
+      <th class="r">Year 1 (Sep-26 → Aug-27)</th>
+      <th class="r">Mark-to-Market</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>Gross Potential Rent</td><td class="r">$1,306,096</td><td class="r">$1,563,908</td></tr>
+      <tr><td>Absorption & Turnover Vacancy</td><td class="r">($116,673)</td><td class="r">$0</td></tr>
+      <tr><td>Free Rent</td><td class="r">($44,800)</td><td class="r">$0</td></tr>
+      <tr><td>Total Scheduled Base Rent</td><td class="r">$1,144,623</td><td class="r">$1,563,908</td></tr>
+      <tr><td>Expense Recoveries</td><td class="r">$799,074</td><td class="r">$847,599</td></tr>
+      <tr><td>Other Income (Cell, DHL, TNT, Credits)</td><td class="r">$92,200</td><td class="r">$53,800</td></tr>
+      <tr class="totals"><td>Total Gross Revenue</td><td class="r">$2,035,897</td><td class="r">$2,465,307</td></tr>
+      <tr><td>General Vacancy Loss</td><td class="r">$0</td><td class="r">($123,265)</td></tr>
+      <tr><td>Effective Gross Revenue</td><td class="r">$2,035,897</td><td class="r">$2,342,042</td></tr>
+      <tr><td>Total Operating Expenses</td><td class="r">($811,676)</td><td class="r">($847,599)</td></tr>
+      <tr class="totals"><td>Net Operating Income</td><td class="r">$1,224,221</td><td class="r">$1,494,443</td></tr>
+      <tr><td>$/PSF NOI</td><td class="r">$12.74</td><td class="r">$15.55</td></tr>
+      <tr><td>Capitalization Rate</td><td class="r">6.75%</td><td class="r">8.24%</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:16px">Real estate taxes reassessed at the estimated purchase price using a 1.045700% millage rate plus $45,859 special assessments. 2025–2026 RE taxes were $189,585.</p>
+</section>
+
+<!-- ============ CASH FLOW ============ -->
+<section class="panel" id="cashflow">
+  <div class="eyebrow">Section 04</div>
+  <h1 style="margin-top:14px">10-Year Cash Flow Projection</h1>
+  <p class="lead" style="margin-top:18px">Strong scheduled rent increases and below-market rents drive a 5.48% NOI CAGR. Year 10 (FY 2036) NOI of <b>$2,064,800</b> represents a 69% lift from Year 1, supporting an 11.38% NOI return on cost at exit.</p>
+
+  <div class="sp-32"></div>
+
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr>
+      <th>FY Ending Aug 31</th>
+      <th class="r">2027</th><th class="r">2028</th><th class="r">2029</th><th class="r">2030</th><th class="r">2031</th><th class="r">2032</th><th class="r">2033</th><th class="r">2034</th><th class="r">2035</th><th class="r">2036</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>Physical Occupancy</td><td class="r">93.1%</td><td class="r">97.0%</td><td class="r">98.5%</td><td class="r">97.7%</td><td class="r">99.7%</td><td class="r">100%</td><td class="r">95.6%</td><td class="r">98.6%</td><td class="r">82.6%</td><td class="r">100%</td></tr>
+      <tr><td>Wtd Avg Market Rent</td><td class="r">$1.38</td><td class="r">$1.42</td><td class="r">$1.47</td><td class="r">$1.51</td><td class="r">$1.56</td><td class="r">$1.60</td><td class="r">$1.65</td><td class="r">$1.70</td><td class="r">$1.75</td><td class="r">$1.81</td></tr>
+      <tr><td>Wtd Avg In-Place Rent</td><td class="r">$1.10</td><td class="r">$1.13</td><td class="r">$1.23</td><td class="r">$1.30</td><td class="r">$1.34</td><td class="r">$1.36</td><td class="r">$1.33</td><td class="r">$1.38</td><td class="r">$1.66</td><td class="r">$1.73</td></tr>
+      <tr><td>Total Scheduled Base Rent</td><td class="r">$1,144,623</td><td class="r">$1,264,094</td><td class="r">$1,392,302</td><td class="r">$1,463,879</td><td class="r">$1,536,896</td><td class="r">$1,569,811</td><td class="r">$1,461,356</td><td class="r">$1,571,496</td><td class="r">$1,579,607</td><td class="r">$1,991,048</td></tr>
+      <tr><td>Expense Recoveries</td><td class="r">$799,074</td><td class="r">$901,950</td><td class="r">$949,203</td><td class="r">$968,754</td><td class="r">$1,015,033</td><td class="r">$1,046,237</td><td class="r">$1,029,115</td><td class="r">$1,089,870</td><td class="r">$963,189</td><td class="r">$1,177,350</td></tr>
+      <tr><td>Effective Gross Revenue</td><td class="r">$2,035,897</td><td class="r">$2,213,443</td><td class="r">$2,348,992</td><td class="r">$2,432,829</td><td class="r">$2,520,975</td><td class="r">$2,575,072</td><td class="r">$2,528,872</td><td class="r">$2,665,836</td><td class="r">$2,572,081</td><td class="r">$3,117,702</td></tr>
+      <tr><td>Total Operating Expenses</td><td class="r">($811,676)</td><td class="r">($836,659)</td><td class="r">($862,507)</td><td class="r">($887,277)</td><td class="r">($912,729)</td><td class="r">($937,635)</td><td class="r">($958,975)</td><td class="r">($987,569)</td><td class="r">($1,013,818)</td><td class="r">($1,052,902)</td></tr>
+      <tr class="totals"><td>Net Operating Income</td><td class="r">$1,224,221</td><td class="r">$1,376,785</td><td class="r">$1,486,485</td><td class="r">$1,545,552</td><td class="r">$1,608,247</td><td class="r">$1,637,437</td><td class="r">$1,569,897</td><td class="r">$1,678,266</td><td class="r">$1,558,263</td><td class="r">$2,064,800</td></tr>
+      <tr><td>NOI Return on Cost</td><td class="r">6.75%</td><td class="r">7.59%</td><td class="r">8.20%</td><td class="r">8.52%</td><td class="r">8.87%</td><td class="r">9.03%</td><td class="r">8.66%</td><td class="r">9.25%</td><td class="r">8.59%</td><td class="r">11.38%</td></tr>
+      <tr><td>Capital Costs (TI/LC/Reserves)</td><td class="r">($19,603)</td><td class="r">($413,074)</td><td class="r">($95,942)</td><td class="r">($161,516)</td><td class="r">($22,063)</td><td class="r">($41,949)</td><td class="r">($239,418)</td><td class="r">($158,289)</td><td class="r">($1,022,779)</td><td class="r">($47,223)</td></tr>
+      <tr class="totals"><td>Operating Cash Flow</td><td class="r">$1,204,618</td><td class="r">$963,711</td><td class="r">$1,390,543</td><td class="r">$1,384,036</td><td class="r">$1,586,184</td><td class="r">$1,595,488</td><td class="r">$1,330,478</td><td class="r">$1,519,978</td><td class="r">$535,483</td><td class="r">$2,017,576</td></tr>
+      <tr><td>Unleveraged Cash Return</td><td class="r">6.64%</td><td class="r">5.31%</td><td class="r">7.67%</td><td class="r">7.63%</td><td class="r">8.75%</td><td class="r">8.80%</td><td class="r">7.34%</td><td class="r">8.38%</td><td class="r">2.95%</td><td class="r">11.12%</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p class="small" style="margin-top:16px">Year 10 cash flow includes net residual sale value of $28,927,292 (7.00% residual cap rate, 3.00% cost of sale). All-Cash IRR: <b>10.89%</b>. Capital reserves at $0.20 PSF / yr, growing 3.00%.</p>
+
+  <div class="rule"></div>
+
+  <h2>Operating Expense Detail · Year 1</h2>
+  <table style="margin-top:24px">
+    <thead><tr><th>Expense</th><th class="r">Annual</th><th class="r">$/PSF</th><th class="r">% of OpEx</th></tr></thead>
+    <tbody>
+      <tr><td>Real Estate Taxes (reassessed)</td><td class="r">$238,959</td><td class="r">$2.49</td><td class="r">29.4%</td></tr>
+      <tr><td>Security</td><td class="r">$123,624</td><td class="r">$1.29</td><td class="r">15.2%</td></tr>
+      <tr><td>Utilities</td><td class="r">$102,357</td><td class="r">$1.07</td><td class="r">12.6%</td></tr>
+      <tr><td>Janitorial</td><td class="r">$76,340</td><td class="r">$0.79</td><td class="r">9.4%</td></tr>
+      <tr><td>Repairs & Maintenance</td><td class="r">$70,034</td><td class="r">$0.73</td><td class="r">8.6%</td></tr>
+      <tr><td>Insurance</td><td class="r">$62,021</td><td class="r">$0.65</td><td class="r">7.6%</td></tr>
+      <tr><td>Landscaping</td><td class="r">$53,818</td><td class="r">$0.56</td><td class="r">6.6%</td></tr>
+      <tr><td>Trash</td><td class="r">$47,736</td><td class="r">$0.50</td><td class="r">5.9%</td></tr>
+      <tr><td>Management Fee (3% of EGR)</td><td class="r">$34,339</td><td class="r">$0.36</td><td class="r">4.2%</td></tr>
+      <tr><td>Fire Safety</td><td class="r">$2,448</td><td class="r">$0.03</td><td class="r">0.3%</td></tr>
+      <tr class="totals"><td>Total Operating Expenses</td><td class="r">$811,676</td><td class="r">$8.45</td><td class="r">100.0%</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ RENT ROLL ============ -->
+<section class="panel" id="rentroll">
+  <div class="eyebrow">Section 05</div>
+  <h1 style="margin-top:14px">Rent Roll</h1>
+  <p class="lead" style="margin-top:18px">96,091 SF total · 89,557 SF occupied (93.2%) · 6,541 SF vacant. Mix of credit anchor + national/regional retail with 2.0% annual escalators on most leases.</p>
+
+  <div class="sp-32"></div>
+
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr>
+      <th>Suite</th><th>Tenant</th><th class="r">SF</th><th class="r">% GLA</th><th>Begin</th><th>End</th><th class="r">Current PSF</th><th class="r">Annual Rent</th><th>Recovery</th>
+    </tr></thead>
+    <tbody>
+      <tr class="highlight"><td>4551</td><td>Food 4 Less <span class="pill green" style="font-size:9px">ANCHOR</span></td><td class="r">54,000</td><td class="r">56.20%</td><td>Sep-2017</td><td>Aug-2034</td><td class="r">$9.50</td><td class="r">$513,000</td><td>NNN</td></tr>
+      <tr><td>4551RE</td><td>Ocean's Recycling LLC</td><td class="r">200</td><td class="r">0.21%</td><td>Apr-2024</td><td>Mar-2034</td><td class="r">$93.81</td><td class="r">$18,763</td><td>Gross</td></tr>
+      <tr><td>4561</td><td>Nice Spa (Van Ha Bao Nguyen)</td><td class="r">1,300</td><td class="r">1.35%</td><td>Sep-2023</td><td>Dec-2028</td><td class="r">$21.60</td><td class="r">$28,080</td><td>NNN</td></tr>
+      <tr><td>4565</td><td>Dream Hair</td><td class="r">1,300</td><td class="r">1.35%</td><td>May-2024</td><td>Apr-2029</td><td class="r">$18.45</td><td class="r">$23,982</td><td>NNN</td></tr>
+      <tr><td>4569</td><td>Paymore</td><td class="r">1,300</td><td class="r">1.35%</td><td>Jun-2026</td><td>May-2031</td><td class="r">$15.60</td><td class="r">$20,280</td><td>NNN</td></tr>
+      <tr><td>4573</td><td>Advance America Cash Advance</td><td class="r">1,300</td><td class="r">1.35%</td><td>Oct-2025</td><td>Sep-2028</td><td class="r">$30.80</td><td class="r">$40,040</td><td>NNN</td></tr>
+      <tr><td>4577</td><td>Tracy Nailspa</td><td class="r">1,250</td><td class="r">1.30%</td><td>Mar-2025</td><td>Feb-2030</td><td class="r">$24.35</td><td class="r">$30,437</td><td>NNN</td></tr>
+      <tr><td>4581</td><td>Louisiana Famous Fried Chicken</td><td class="r">1,300</td><td class="r">1.35%</td><td>Jun-2024</td><td>May-2029</td><td class="r">$24.60</td><td class="r">$31,980</td><td>NNN</td></tr>
+      <tr><td>4585</td><td>H&R Block Tax Services</td><td class="r">1,300</td><td class="r">1.35%</td><td>May-2025</td><td>Apr-2028</td><td class="r">$22.71</td><td class="r">$29,528</td><td>NNN</td></tr>
+      <tr><td>4587</td><td>Discount Cigarettes</td><td class="r">1,300</td><td class="r">1.35%</td><td>Aug-2022</td><td>Jul-2027</td><td class="r">$33.29</td><td class="r">$43,272</td><td>NNN</td></tr>
+      <tr><td>4615</td><td>Primos Auto Insurance</td><td class="r">1,300</td><td class="r">1.35%</td><td>Feb-2023</td><td>Jun-2028</td><td class="r">$23.60</td><td class="r">$30,684</td><td>Gross</td></tr>
+      <tr><td>4623</td><td>Mountain Mike's Pizza</td><td class="r">2,600</td><td class="r">2.71%</td><td>Mar-1984</td><td>Feb-2028</td><td class="r">$21.59</td><td class="r">$56,123</td><td>NNN</td></tr>
+      <tr style="color:var(--bad)"><td>4639</td><td>VACANT</td><td class="r">3,941</td><td class="r">4.10%</td><td>—</td><td>—</td><td class="r">$16.69 (mkt)</td><td class="r">$65,760 (mkt)</td><td>NNN</td></tr>
+      <tr><td>4641</td><td>Ahmad Najjar (MTM)</td><td class="r">2,729</td><td class="r">2.84%</td><td>Feb-2016</td><td>MTM</td><td class="r">$3.30</td><td class="r">$9,000</td><td>Gross</td></tr>
+      <tr><td>4663</td><td>Artistic Finger</td><td class="r">1,600</td><td class="r">1.67%</td><td>Oct-2022</td><td>Sep-2027</td><td class="r">$31.00</td><td class="r">$49,596</td><td>Gross</td></tr>
+      <tr><td>4665</td><td>Donut Heaven (MTM)</td><td class="r">1,600</td><td class="r">1.67%</td><td>Sep-2005</td><td>MTM</td><td class="r">$15.00</td><td class="r">$24,000</td><td>Gross</td></tr>
+      <tr><td>4667</td><td>Aim Higher</td><td class="r">7,730</td><td class="r">8.04%</td><td>Nov-2024</td><td>Jan-2030</td><td class="r">$10.00</td><td class="r">$77,324</td><td>NNN</td></tr>
+      <tr><td>4689</td><td>Sunrise Chinese Restaurant</td><td class="r">1,600</td><td class="r">1.67%</td><td>May-2025</td><td>Apr-2035</td><td class="r">$31.30</td><td class="r">$50,074</td><td>NNN</td></tr>
+      <tr style="color:var(--bad)"><td>4693</td><td>VACANT</td><td class="r">2,600</td><td class="r">2.71%</td><td>—</td><td>—</td><td class="r">$18.54 (mkt)</td><td class="r">$48,204 (mkt)</td><td>NNN</td></tr>
+      <tr><td>4701</td><td>Express Tires</td><td class="r">5,120</td><td class="r">5.33%</td><td>Sep-2026</td><td>Mar-2037</td><td class="r">$15.00</td><td class="r">$76,800</td><td>NNN</td></tr>
+      <tr><td>CELL</td><td>New Cingular Wireless / AT&T</td><td class="r">221</td><td class="r">0.23%</td><td>Sep-2026</td><td>Aug-2046</td><td class="r">$128.82</td><td class="r">$28,469</td><td>Gross</td></tr>
+      <tr><td>LI1</td><td>Green Education Foundation</td><td class="r">500</td><td class="r">0.52%</td><td>Sep-2026</td><td>Aug-2046</td><td class="r">$12.00</td><td class="r">$6,000</td><td>Gross</td></tr>
+      <tr style="color:var(--muted)"><td>NAP</td><td>Dutch Bros · Taco Bell · McDonald's · Buffalo Wild Wings · Quick Quack · Teriyaki Madness</td><td class="r">—</td><td class="r">—</td><td>Sep-2026</td><td>Aug-2046</td><td class="r">$0 (Fixed CAM)</td><td class="r">—</td><td>Fixed</td></tr>
+      <tr class="totals"><td colspan="2">TOTALS / AVERAGES</td><td class="r">96,091</td><td class="r">100.00%</td><td colspan="2"></td><td class="r">$13.26</td><td class="r">$1,187,431</td><td></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p class="small" style="margin-top:16px">All occupancies and rents reflected as of 5/1/26. NAP pads carry $0 fixed CAM only and are not part of the income offering — they generate ancillary cross-shopping traffic. Several leases include 2.0% – 3.0% annual escalators not shown in the current rate.</p>
+</section>
+
+<!-- ============ COMPS ============ -->
+<section class="panel" id="comps">
+  <div class="eyebrow">Section 06</div>
+  <h1 style="margin-top:14px">Sale & On-Market Comparables</h1>
+  <p class="lead" style="margin-top:18px">28 NorCal & California retail center comparables. Subject's recommended pricing of <b>$188.74 PSF / 6.75% Year 1 cap</b> sits below the comp average — preserving room for buyer accretion.</p>
+
+  <div class="sp-32"></div>
+
+  <div class="grid-3" id="comp-stats">
+    <div class="card"><div class="eyebrow">Avg $/SF</div><h3 style="margin-top:8px" id="stat-psf">—</h3><p style="font-size:13px;color:var(--muted)" id="stat-psf-sub">across visible comps</p></div>
+    <div class="card"><div class="eyebrow">Avg Cap Rate</div><h3 style="margin-top:8px" id="stat-cap">—</h3><p style="font-size:13px;color:var(--muted)" id="stat-cap-sub">cap-rate weighted</p></div>
+    <div class="card"><div class="eyebrow">Avg Building SF</div><h3 style="margin-top:8px" id="stat-sf">—</h3><p style="font-size:13px;color:var(--muted)"><span id="stat-count">0</span> comps shown</p></div>
+  </div>
+
+  <div class="sp-32"></div>
+
+  <!-- Filter bar -->
+  <div style="background:var(--cream);border:1px solid var(--rule);padding:18px 20px;border-radius:2px">
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px;align-items:end">
+      <div>
+        <label style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);font-weight:600">Status</label>
+        <div class="filter-chips" data-filter="status" style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+          <button class="chip active" data-value="all">All</button>
+          <button class="chip" data-value="Sold">Sold</button>
+          <button class="chip" data-value="UC">Under Contract</button>
+          <button class="chip" data-value="Active">Active</button>
+        </div>
+      </div>
+      <div>
+        <label style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);font-weight:600">State</label>
+        <div class="filter-chips" data-filter="state" style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+          <button class="chip active" data-value="all">All</button>
+          <button class="chip" data-value="CA">California</button>
+          <button class="chip" data-value="NV">Nevada</button>
+        </div>
+      </div>
+      <div>
+        <label style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);font-weight:600">Anchor Type</label>
+        <select id="filter-anchor" style="display:block;width:100%;margin-top:8px;padding:10px 12px;font-family:Inter;font-size:13px;border:1px solid var(--rule);background:var(--paper);border-radius:2px">
+          <option value="all">All anchors</option>
+          <option value="Grocery">Grocery</option>
+          <option value="Soft Goods">Soft Goods</option>
+          <option value="Big Box">Big Box</option>
+          <option value="Specialty">Specialty</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);font-weight:600">Cap Rate <span id="cap-range-label" style="color:var(--ink);font-weight:500;letter-spacing:0">5.00 – 8.00%</span></label>
+        <input type="range" id="filter-cap" min="500" max="800" value="800" style="width:100%;margin-top:14px;accent-color:var(--green)"/>
+      </div>
+      <div>
+        <label style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);font-weight:600">Search</label>
+        <input type="text" id="filter-text" placeholder="Property, tenant, city…" style="display:block;width:100%;margin-top:8px;padding:10px 12px;font-family:Inter;font-size:13px;border:1px solid var(--rule);background:var(--paper);border-radius:2px"/>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)">
+      <div style="font-size:12px;color:var(--muted)"><span id="visible-count" style="font-family:JetBrains Mono;color:var(--ink);font-weight:500">28</span> of 28 comps shown</div>
+      <button id="reset-filters" style="background:none;border:1px solid var(--rule);padding:8px 16px;font-size:12px;color:var(--muted);cursor:pointer;letter-spacing:0.05em;border-radius:2px">RESET FILTERS</button>
+    </div>
+  </div>
+
+  <div class="sp-32"></div>
+
+  <div style="overflow-x:auto">
+  <table class="comps" id="comp-table">
+    <thead><tr>
+      <th data-sort="n" style="cursor:pointer">#</th>
+      <th data-sort="name" style="cursor:pointer">Property</th>
+      <th>Location</th>
+      <th>Status</th>
+      <th class="r" data-sort="dateNum" style="cursor:pointer">Date / Days</th>
+      <th class="r" data-sort="price" style="cursor:pointer">Price ↕</th>
+      <th class="r" data-sort="psf" style="cursor:pointer">$/SF ↕</th>
+      <th class="r" data-sort="cap" style="cursor:pointer">Cap ↕</th>
+      <th class="r" data-sort="sf" style="cursor:pointer">Bldg SF ↕</th>
+      <th>Anchor / Notes</th>
+    </tr></thead>
+    <tbody id="comp-tbody">
+      <tr data-status="Active" data-state="CA" data-anchor="Grocery" data-cap="5.67" data-price="14500000" data-psf="214" data-sf="67750" data-name="FoodMaxx" data-search="foodmaxx sacramento, ca foodmaxx · nnn through 10/2042"><td>1</td><td>FoodMaxx</td><td>Sacramento, CA</td><td><span class="status active">Active</span></td><td class="r">496 days</td><td class="r">$14,500,000</td><td class="r">$214</td><td class="r">5.67%</td><td class="r">67,750</td><td class="tenants">FoodMaxx · NNN through 10/2042</td></tr>
+      <tr data-status="Active" data-state="CA" data-anchor="Grocery" data-cap="6.2" data-price="15568065" data-psf="253" data-sf="61454" data-name="Lucky" data-search="lucky hayward, ca lucky california · absolute nnn through 11/2036"><td>2</td><td>Lucky</td><td>Hayward, CA</td><td><span class="status active">Active</span></td><td class="r">90 days</td><td class="r">$15,568,065</td><td class="r">$253</td><td class="r">6.20%</td><td class="r">61,454</td><td class="tenants">Lucky California · Absolute NNN through 11/2036</td></tr>
+      <tr data-status="Active" data-state="CA" data-anchor="Soft Goods" data-cap="7.19" data-price="24000000" data-psf="196" data-sf="122506" data-name="Camino Arroyo Portfolio" data-search="camino arroyo portfolio gilroy, ca dd's discounts, michaels, petsmart"><td>3</td><td>Camino Arroyo Portfolio</td><td>Gilroy, CA</td><td><span class="status active">Active</span></td><td class="r">64 days</td><td class="r">$24,000,000</td><td class="r">$196</td><td class="r">7.19%</td><td class="r">122,506</td><td class="tenants">dd's Discounts, Michaels, PetSmart</td></tr>
+      <tr data-status="Active" data-state="CA" data-anchor="Grocery" data-cap="6.96" data-price="24797000" data-psf="303" data-sf="81897" data-name="Central Valley Marketplace" data-search="central valley marketplace ceres, ca food 4 less, starbucks, panda express, wingstop"><td>4</td><td>Central Valley Marketplace</td><td>Ceres, CA</td><td><span class="status active">Active</span></td><td class="r">267 days</td><td class="r">$24,797,000</td><td class="r">$303</td><td class="r">6.96%</td><td class="r">81,897</td><td class="tenants">Food 4 Less, Starbucks, Panda Express, Wingstop</td></tr>
+      <tr data-status="Active" data-state="CA" data-anchor="Soft Goods" data-cap="6.25" data-price="32925520" data-psf="383" data-sf="85892" data-name="Shoppes at Merced" data-search="shoppes at merced merced, ca burlington, petco, five below, ulta, carter's"><td>5</td><td>Shoppes at Merced</td><td>Merced, CA</td><td><span class="status active">Active</span></td><td class="r">100 days</td><td class="r">$32,925,520</td><td class="r">$383</td><td class="r">6.25%</td><td class="r">85,892</td><td class="tenants">Burlington, PetCo, Five Below, ULTA, Carter's</td></tr>
+      <tr data-status="Active" data-state="CA" data-anchor="Grocery" data-cap="6.04" data-price="33300000" data-psf="338" data-sf="98519" data-name="Capitol Square" data-search="capitol square san jose, ca burlington, crunch, sprouts, five below"><td>6</td><td>Capitol Square</td><td>San Jose, CA</td><td><span class="status active">Active</span></td><td class="r">232 days</td><td class="r">$33,300,000</td><td class="r">$338</td><td class="r">6.04%</td><td class="r">98,519</td><td class="tenants">Burlington, Crunch, Sprouts, Five Below</td></tr>
+      <tr data-status="Active" data-state="CA" data-anchor="Soft Goods" data-cap="7" data-price="14100000" data-psf="254" data-sf="55580" data-name="Ross/Nordstrom" data-search="ross/nordstrom gilroy, ca ross, nordstrom rack"><td>7</td><td>Ross/Nordstrom</td><td>Gilroy, CA</td><td><span class="status active">Active</span></td><td class="r">139 days</td><td class="r">$14,100,000</td><td class="r">$254</td><td class="r">7.00%</td><td class="r">55,580</td><td class="tenants">Ross, Nordstrom Rack</td></tr>
+      <tr data-status="Active" data-state="CA" data-anchor="Big Box" data-cap="6.8" data-price="53100000" data-psf="284" data-sf="186940" data-name="Ridge at Creekside" data-search="ridge at creekside roseville, ca floor & decor, macy's furniture"><td>8</td><td>Ridge at Creekside</td><td>Roseville, CA</td><td><span class="status active">Active</span></td><td class="r">168 days</td><td class="r">$53,100,000</td><td class="r">$284</td><td class="r">6.80%</td><td class="r">186,940</td><td class="tenants">Floor & Decor, Macy's Furniture</td></tr>
+      <tr data-status="Active" data-state="CA" data-anchor="Soft Goods" data-cap="6.25" data-price="45100000" data-psf="294" data-sf="153303" data-name="Skypark Plaza" data-search="skypark plaza chico, ca ross, dollar tree, tuesday morning"><td>9</td><td>Skypark Plaza</td><td>Chico, CA</td><td><span class="status active">Active</span></td><td class="r">54 days</td><td class="r">$45,100,000</td><td class="r">$294</td><td class="r">6.25%</td><td class="r">153,303</td><td class="tenants">Ross, Dollar Tree, Tuesday Morning</td></tr>
+      <tr data-status="UC" data-state="CA" data-anchor="Grocery" data-cap="6.75" data-price="19810000" data-psf="187" data-sf="105720" data-name="Ceres Marketplace" data-search="ceres marketplace ceres, ca grocery outlet, crunch fitness, ross"><td>10</td><td>Ceres Marketplace</td><td>Ceres, CA</td><td><span class="status uc">UC</span></td><td class="r">285 days</td><td class="r">$19,810,000</td><td class="r">$187</td><td class="r">6.75%</td><td class="r">105,720</td><td class="tenants">Grocery Outlet, Crunch Fitness, Ross</td></tr>
+      <tr data-status="Sold" data-state="CA" data-anchor="Grocery" data-cap="6.88" data-price="20050000" data-psf="313" data-sf="81990" data-name="Town Center Plaza" data-search="town center plaza palm desert, ca michaels, trader joe's"><td>11</td><td>Town Center Plaza</td><td>Palm Desert, CA</td><td><span class="status sold">Sold</span></td><td class="r">3/5/2026</td><td class="r">$20,050,000</td><td class="r">$313</td><td class="r">6.88%</td><td class="r">81,990</td><td class="tenants">Michaels, Trader Joe's</td></tr>
+      <tr data-status="Sold" data-state="CA" data-anchor="Specialty" data-cap="0" data-price="20945000" data-psf="300" data-sf="69715" data-name="Pleasant Hill Marketplace" data-search="pleasant hill marketplace pleasant hill, ca total wine, bassett furniture · 100% leased"><td>12</td><td>Pleasant Hill Marketplace</td><td>Pleasant Hill, CA</td><td><span class="status sold">Sold</span></td><td class="r">2/6/2026</td><td class="r">$20,945,000</td><td class="r">$300</td><td class="r">—</td><td class="r">69,715</td><td class="tenants">Total Wine, Bassett Furniture · 100% leased</td></tr>
+      <tr data-status="Sold" data-state="CA" data-anchor="Grocery" data-cap="6.45" data-price="30475000" data-psf="310" data-sf="104589" data-name="Village at Indian Wells" data-search="village at indian wells indian wells, ca sprouts, cvs, bmo bank · cbre listing"><td>13</td><td>Village at Indian Wells</td><td>Indian Wells, CA</td><td><span class="status sold">Sold</span></td><td class="r">1/8/2026</td><td class="r">$30,475,000</td><td class="r">$310</td><td class="r">6.45%</td><td class="r">104,589</td><td class="tenants">Sprouts, CVS, BMO Bank · CBRE listing</td></tr>
+      <tr data-status="Sold" data-state="CA" data-anchor="Grocery" data-cap="7.16" data-price="27000000" data-psf="189" data-sf="142957" data-name="Pacific Town Center" data-search="pacific town center stockton, ca smart & final, ross, chuze fitness"><td>14</td><td>Pacific Town Center</td><td>Stockton, CA</td><td><span class="status sold">Sold</span></td><td class="r">12/19/2025</td><td class="r">$27,000,000</td><td class="r">$189</td><td class="r">7.16%</td><td class="r">142,957</td><td class="tenants">Smart & Final, Ross, Chuze Fitness</td></tr>
+      <tr data-status="Sold" data-state="CA" data-anchor="Grocery" data-cap="0" data-price="17700000" data-psf="228" data-sf="77651" data-name="Golf Course Dr Portfolio" data-search="golf course dr portfolio rohnert park, ca walmart neighborhood market, starbucks"><td>15</td><td>Golf Course Dr Portfolio</td><td>Rohnert Park, CA</td><td><span class="status sold">Sold</span></td><td class="r">11/20/2025</td><td class="r">$17,700,000</td><td class="r">$228</td><td class="r">—</td><td class="r">77,651</td><td class="tenants">Walmart Neighborhood Market, Starbucks</td></tr>
+      <tr data-status="Sold" data-state="NV" data-anchor="Soft Goods" data-cap="0" data-price="25500000" data-psf="164" data-sf="155102" data-name="Silver State Plaza" data-search="silver state plaza sparks, nv ross, dollar tree, planet fitness, cvs"><td>16</td><td>Silver State Plaza</td><td>Sparks, NV</td><td><span class="status sold">Sold</span></td><td class="r">11/17/2025</td><td class="r">$25,500,000</td><td class="r">$164</td><td class="r">—</td><td class="r">155,102</td><td class="tenants">Ross, Dollar Tree, Planet Fitness, CVS</td></tr>
+      <tr data-status="Sold" data-state="CA" data-anchor="Grocery" data-cap="5.84" data-price="38200000" data-psf="346" data-sf="110486" data-name="Sierra Del Oro Towne Centre" data-search="sierra del oro towne centre corona, ca ralphs (anchor), dollar tree"><td>17</td><td>Sierra Del Oro Towne Centre</td><td>Corona, CA</td><td><span class="status sold">Sold</span></td><td class="r">11/10/2025</td><td class="r">$38,200,000</td><td class="r">$346</td><td class="r">5.84%</td><td class="r">110,486</td><td class="tenants">Ralphs (anchor), Dollar Tree</td></tr>
+      <tr data-status="Sold" data-state="CA" data-anchor="Grocery" data-cap="6.15" data-price="31000000" data-psf="239" data-sf="129688" data-name="Five Points Plaza" data-search="five points plaza riverside, ca stater bros., dollar tree, o'reilly"><td>18</td><td>Five Points Plaza</td><td>Riverside, CA</td><td><span class="status sold">Sold</span></td><td class="r">11/4/2025</td><td class="r">$31,000,000</td><td class="r">$239</td><td class="r">6.15%</td><td class="r">129,688</td><td class="tenants">Stater Bros., Dollar Tree, O'Reilly</td></tr>
+      <tr data-status="Sold" data-state="NV" data-anchor="Grocery" data-cap="6.7" data-price="32750000" data-psf="282" data-sf="115984" data-name="Round Hill Square SC" data-search="round hill square sc zephyr cove, nv safeway, usps, dollar tree"><td>19</td><td>Round Hill Square SC</td><td>Zephyr Cove, NV</td><td><span class="status sold">Sold</span></td><td class="r">10/24/2025</td><td class="r">$32,750,000</td><td class="r">$282</td><td class="r">6.70%</td><td class="r">115,984</td><td class="tenants">Safeway, USPS, Dollar Tree</td></tr>
+      <tr data-status="Sold" data-state="CA" data-anchor="Grocery" data-cap="6.31" data-price="20250000" data-psf="332" data-sf="60967" data-name="Cordova Village SC" data-search="cordova village sc rancho cordova, ca safeway, bank of america"><td>20</td><td>Cordova Village SC</td><td>Rancho Cordova, CA</td><td><span class="status sold">Sold</span></td><td class="r">10/14/2025</td><td class="r">$20,250,000</td><td class="r">$332</td><td class="r">6.31%</td><td class="r">60,967</td><td class="tenants">Safeway, Bank of America</td></tr>
+      <tr data-status="Sold" data-state="CA" data-anchor="Grocery" data-cap="6.08" data-price="51000000" data-psf="596" data-sf="85635" data-name="The UV (University Village)" data-search="the uv (university village) sacramento, ca safeway · renovated 2017"><td>21</td><td>The UV (University Village)</td><td>Sacramento, CA</td><td><span class="status sold">Sold</span></td><td class="r">10/14/2025</td><td class="r">$51,000,000</td><td class="r">$596</td><td class="r">6.08%</td><td class="r">85,635</td><td class="tenants">Safeway · Renovated 2017</td></tr>
+      <tr data-status="Sold" data-state="CA" data-anchor="Grocery" data-cap="6.65" data-price="32000000" data-psf="368" data-sf="86871" data-name="The Market Mountain House" data-search="the market mountain house mountain house, ca safeway · 100% occupied · built 2022"><td>22</td><td>The Market Mountain House</td><td>Mountain House, CA</td><td><span class="status sold">Sold</span></td><td class="r">8/20/2025</td><td class="r">$32,000,000</td><td class="r">$368</td><td class="r">6.65%</td><td class="r">86,871</td><td class="tenants">Safeway · 100% occupied · Built 2022</td></tr>
+      <tr data-status="Sold" data-state="CA" data-anchor="Grocery" data-cap="5.7" data-price="37400000" data-psf="466" data-sf="80318" data-name="Bear Creek Village Center" data-search="bear creek village center wildomar, ca stater brothers, chase bank"><td>23</td><td>Bear Creek Village Center</td><td>Wildomar, CA</td><td><span class="status sold">Sold</span></td><td class="r">6/17/2025</td><td class="r">$37,400,000</td><td class="r">$466</td><td class="r">5.70%</td><td class="r">80,318</td><td class="tenants">Stater Brothers, Chase Bank</td></tr>
+      <tr data-status="Sold" data-state="CA" data-anchor="Grocery" data-cap="6.26" data-price="27750000" data-psf="409" data-sf="67825" data-name="Willowcreek SC" data-search="willowcreek sc auburn, ca smart & final, petsmart"><td>24</td><td>Willowcreek SC</td><td>Auburn, CA</td><td><span class="status sold">Sold</span></td><td class="r">5/16/2025</td><td class="r">$27,750,000</td><td class="r">$409</td><td class="r">6.26%</td><td class="r">67,825</td><td class="tenants">Smart & Final, PetSmart</td></tr>
+      <tr data-status="Sold" data-state="CA" data-anchor="Grocery" data-cap="5.95" data-price="24975000" data-psf="223" data-sf="111900" data-name="Grand Covina Plaza" data-search="grand covina plaza covina, ca stater bros., dollar tree, walgreens"><td>25</td><td>Grand Covina Plaza</td><td>Covina, CA</td><td><span class="status sold">Sold</span></td><td class="r">5/9/2025</td><td class="r">$24,975,000</td><td class="r">$223</td><td class="r">5.95%</td><td class="r">111,900</td><td class="tenants">Stater Bros., Dollar Tree, Walgreens</td></tr>
+      <tr data-status="Sold" data-state="CA" data-anchor="Grocery" data-cap="6.45" data-price="27750000" data-psf="460" data-sf="60320" data-name="Clayton Station SC" data-search="clayton station sc clayton, ca phillips edison buyer"><td>26</td><td>Clayton Station SC</td><td>Clayton, CA</td><td><span class="status sold">Sold</span></td><td class="r">4/9/2025</td><td class="r">$27,750,000</td><td class="r">$460</td><td class="r">6.45%</td><td class="r">60,320</td><td class="tenants">Phillips Edison buyer</td></tr>
+      <tr data-status="Sold" data-state="CA" data-anchor="Grocery" data-cap="6.83" data-price="34825000" data-psf="282" data-sf="123500" data-name="Empire SC" data-search="empire sc antioch, ca pet food express"><td>27</td><td>Empire SC</td><td>Antioch, CA</td><td><span class="status sold">Sold</span></td><td class="r">1/31/2025</td><td class="r">$34,825,000</td><td class="r">$282</td><td class="r">6.83%</td><td class="r">123,500</td><td class="tenants">Pet Food Express</td></tr>
+      <tr data-status="Sold" data-state="CA" data-anchor="Grocery" data-cap="6" data-price="19137000" data-psf="233" data-sf="81980" data-name="Woodcreek Plaza" data-search="woodcreek plaza fairfield, ca raley's, chevron, am/pm"><td>28</td><td>Woodcreek Plaza</td><td>Fairfield, CA</td><td><span class="status sold">Sold</span></td><td class="r">10/31/2024</td><td class="r">$19,137,000</td><td class="r">$233</td><td class="r">6.00%</td><td class="r">81,980</td><td class="tenants">Raley's, Chevron, am/pm</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p class="small" style="margin-top:16px">Subject Year 1 cap rate of 6.75% reflects $1,224,221 NOI over recommended pricing of $18,136,601. Comps shown reflect market activity over the trailing 18 months.</p>
+</section>
+
+<style>
+  .chip{padding:7px 13px;font-size:12px;font-family:Inter;border:1px solid var(--rule);background:var(--paper);color:var(--muted);cursor:pointer;border-radius:2px;letter-spacing:0.02em;font-weight:500;transition:all .15s}
+  .chip:hover{color:var(--ink);border-color:var(--ink)}
+  .chip.active{background:var(--green);color:var(--cream);border-color:var(--green)}
+  #filter-cap::-webkit-slider-thumb{background:var(--green)}
+  #comp-table tr.hidden{display:none}
+  #comp-table th[data-sort]{user-select:none}
+  #comp-table th[data-sort]:hover{color:var(--ink)}
+</style>
+
+<script>
+(function(){
+  const tbody = document.getElementById('comp-tbody');
+  const allRows = Array.from(tbody.querySelectorAll('tr'));
+  const filters = { status:'all', state:'all', anchor:'all', cap:8.00, text:'' };
+
+  function applyFilters(){
+    let visible = 0, totalPsf=0, totalCap=0, capCount=0, totalSf=0;
+    allRows.forEach(r=>{
+      const status = r.dataset.status, state = r.dataset.state, anchor = r.dataset.anchor;
+      const cap = parseFloat(r.dataset.cap), psf = parseFloat(r.dataset.psf), sf = parseFloat(r.dataset.sf);
+      const search = r.dataset.search;
+      let show = true;
+      if(filters.status !== 'all' && status !== filters.status) show = false;
+      if(filters.state !== 'all' && state !== filters.state) show = false;
+      if(filters.anchor !== 'all' && anchor !== filters.anchor) show = false;
+      if(cap > 0 && cap > filters.cap) show = false;
+      if(filters.text && !search.includes(filters.text.toLowerCase())) show = false;
+      r.classList.toggle('hidden', !show);
+      if(show){
+        visible++; totalPsf += psf; totalSf += sf;
+        if(cap > 0){ totalCap += cap; capCount++; }
+      }
+    });
+    document.getElementById('visible-count').textContent = visible;
+    document.getElementById('stat-psf').textContent = visible? '$'+Math.round(totalPsf/visible) : '—';
+    document.getElementById('stat-cap').textContent = capCount? (totalCap/capCount).toFixed(2)+'%' : '—';
+    document.getElementById('stat-sf').textContent = visible? Math.round(totalSf/visible).toLocaleString() : '—';
+    document.getElementById('stat-count').textContent = visible;
+  }
+
+  // chip filters
+  document.querySelectorAll('.filter-chips').forEach(group=>{
+    const key = group.dataset.filter;
+    group.querySelectorAll('.chip').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        group.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        filters[key] = btn.dataset.value;
+        applyFilters();
+      });
+    });
+  });
+
+  document.getElementById('filter-anchor').addEventListener('change',e=>{
+    filters.anchor = e.target.value; applyFilters();
+  });
+  document.getElementById('filter-cap').addEventListener('input',e=>{
+    filters.cap = parseFloat(e.target.value)/100;
+    document.getElementById('cap-range-label').textContent = '5.00 – ' + filters.cap.toFixed(2) + '%';
+    applyFilters();
+  });
+  document.getElementById('filter-text').addEventListener('input',e=>{
+    filters.text = e.target.value; applyFilters();
+  });
+  document.getElementById('reset-filters').addEventListener('click',()=>{
+    filters.status='all'; filters.state='all'; filters.anchor='all'; filters.cap=8.00; filters.text='';
+    document.querySelectorAll('.filter-chips').forEach(group=>{
+      group.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active', b.dataset.value==='all'));
+    });
+    document.getElementById('filter-anchor').value='all';
+    document.getElementById('filter-cap').value=800;
+    document.getElementById('cap-range-label').textContent='5.00 – 8.00%';
+    document.getElementById('filter-text').value='';
+    applyFilters();
+  });
+
+  // sort
+  let sortDir = {};
+  document.querySelectorAll('#comp-table th[data-sort]').forEach(th=>{
+    th.addEventListener('click',()=>{
+      const key = th.dataset.sort;
+      const dir = sortDir[key] = sortDir[key]==='asc' ? 'desc' : 'asc';
+      const sorted = allRows.slice().sort((a,b)=>{
+        let av, bv;
+        if(key==='name'){ av=a.dataset.name; bv=b.dataset.name; return dir==='asc'?av.localeCompare(bv):bv.localeCompare(av); }
+        if(key==='n'){ av=parseInt(a.cells[0].textContent); bv=parseInt(b.cells[0].textContent); }
+        else { av=parseFloat(a.dataset[key])||0; bv=parseFloat(b.dataset[key])||0; }
+        return dir==='asc' ? av-bv : bv-av;
+      });
+      sorted.forEach(r=>tbody.appendChild(r));
+    });
+  });
+
+  applyFilters();
+})();
+</script>
+
+<!-- ============ STRATEGY ============ -->
+<section class="panel" id="strategy">
+  <div class="eyebrow">Section 07</div>
+  <h1 style="margin-top:14px">Marketing Strategy</h1>
+  <p class="lead" style="margin-top:18px">A proven managed-bid process executed across 16 weeks. Targeted outreach to 60,000+ investors and 40,000+ brokers, with full broker cooperation and exposure through CBRE Deal Flow's 1.5M+ global investor database.</p>
+
+  <div class="sp-32"></div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="ph">01</div>
+      <div class="wks">Weeks 1–2</div>
+      <h4>Pre-Marketing</h4>
+      <ul>
+        <li>Thorough property due diligence</li>
+        <li>Detailed underwriting and evaluation</li>
+        <li>Prepare marketing materials</li>
+      </ul>
+    </div>
+    <div class="step">
+      <div class="ph">02</div>
+      <div class="wks">Weeks 3–6</div>
+      <h4>Marketing</h4>
+      <ul>
+        <li>Launch listing through CBRE Deal Flow</li>
+        <li>Pursue qualified investors via virtual deal room</li>
+        <li>Conduct in-person and virtual property tours</li>
+        <li>Collect first round of offers</li>
+      </ul>
+    </div>
+    <div class="step">
+      <div class="ph">03</div>
+      <div class="wks">Weeks 7–8</div>
+      <h4>Bids & Selection</h4>
+      <ul>
+        <li>Evaluate offers</li>
+        <li>Solicit best and final offers</li>
+        <li>Buyer interviews and selection</li>
+        <li>Open escrow with deposit</li>
+      </ul>
+    </div>
+    <div class="step">
+      <div class="ph">04</div>
+      <div class="wks">Weeks 9–16</div>
+      <h4>Closing</h4>
+      <ul>
+        <li>Facilitate buyer due diligence</li>
+        <li>Expedite buyer financing</li>
+        <li>Close escrow</li>
+        <li>Transfer property</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="grid-2">
+    <div>
+      <h2>Anticipated Buyer Profile</h2>
+      <p class="lead" style="margin-top:14px">CBRE expects maximum bidding from high-net-worth private investors, family offices, and 1031-exchange investors — followed by REITs, opportunistic operators, and institutional capital.</p>
+
+      <ul class="clean" style="margin-top:24px">
+        <li><div><b>High-Net-Worth Private Investors / Family Offices</b><br><span class="small">Long hold horizons, willing to accept lower returns. Examples: Pak Family, Dayco, Tron Do, Investment Concepts.</span></div></li>
+        <li><div><b>1031 Exchange Investors</b><br><span class="small">Seek tax protection, security, yield with leverage. Often pay above-market for debt-free properties like Valley Center.</span></div></li>
+        <li><div><b>REITs (Public & Private)</b><br><span class="small">Acadia, Brixmor, Federal Realty, Phillips Edison, Regency Centers, KIMCO, Inventrust.</span></div></li>
+        <li><div><b>Opportunistic Retail Operators</b><br><span class="small">Brixton Capital, Pacific Castle, Newmark Merrill, Westwood Financial, Merlone Geier.</span></div></li>
+        <li><div><b>Institutions & Pension Fund Advisors</b><br><span class="small">Becoming more active acquiring all-cash with plans to place debt as rates ease.</span></div></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Comparable Recent Team Transactions</h2>
+      <div class="sp-20"></div>
+      <table>
+        <thead><tr><th>Property</th><th>City</th><th class="r">Price</th></tr></thead>
+        <tbody>
+          <tr><td>Lakeshore Plaza – Lucky Grocery</td><td>San Francisco</td><td class="r">$32,000,000</td></tr>
+          <tr><td>Via Montana Shopping Center</td><td>Fresno</td><td class="r">$31,000,000</td></tr>
+          <tr><td>Gershwin Retail (Petco, Marshalls)</td><td>Los Angeles</td><td class="r">$30,200,000</td></tr>
+          <tr><td>Hollister Farms Shopping Center</td><td>Hollister</td><td class="r">$20,500,000</td></tr>
+          <tr><td>Food 4 Less Center (Ross + Pads)</td><td>San Bernardino</td><td class="r">$13,500,000</td></tr>
+          <tr><td>Carmichael Center (Smart & Final)</td><td>Carmichael</td><td class="r">$11,000,000</td></tr>
+        </tbody>
+      </table>
+      <p class="small" style="margin-top:14px">Team has closed 350+ properties totaling $2.8B+ in retail investment sales. 273 deals in 2024–2025 (243 lease, 30 sale).</p>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="card dark">
+    <div class="grid-4">
+      <div><div class="eyebrow" style="color:#a8b8b0">Investor Database</div><h3 style="color:var(--cream);font-size:34px;margin-top:8px">1.5M</h3><p style="font-size:12px;color:#d8e0db">Global investors via CBRE Deal Flow</p></div>
+      <div><div class="eyebrow" style="color:#a8b8b0">Team Database</div><h3 style="color:var(--cream);font-size:34px;margin-top:8px">60K</h3><p style="font-size:12px;color:#d8e0db">Investors active in Western US</p></div>
+      <div><div class="eyebrow" style="color:#a8b8b0">Brokers Reached</div><h3 style="color:var(--cream);font-size:34px;margin-top:8px">40K</h3><p style="font-size:12px;color:#d8e0db">Active brokers in Western US</p></div>
+      <div><div class="eyebrow" style="color:#a8b8b0">Postcard Mailers</div><h3 style="color:var(--cream);font-size:34px;margin-top:8px">2.5–4.5K</h3><p style="font-size:12px;color:#d8e0db">High-net-worth NorCal targets</p></div>
+    </div>
+  </div>
+
+  <div class="sp-32"></div>
+
+  <h2>Why CBRE</h2>
+  <div class="grid-4" style="margin-top:24px">
+    <div class="card"><div class="eyebrow">2024 Activity</div><h3 style="margin-top:8px;font-size:30px">$115.6B</h3><p style="font-size:12px;color:var(--muted)">Total US Capital Markets</p></div>
+    <div class="card"><div class="eyebrow">Market Share</div><h3 style="margin-top:8px;font-size:30px">13.4%</h3><p style="font-size:12px;color:var(--muted)">#1 Investment Sales firm</p></div>
+    <div class="card"><div class="eyebrow">US Retail 2024</div><h3 style="margin-top:8px;font-size:30px">$5.8B</h3><p style="font-size:12px;color:var(--muted)">11.5% market share · #1 US Retail</p></div>
+    <div class="card"><div class="eyebrow">CA Offices</div><h3 style="margin-top:8px;font-size:30px">35</h3><p style="font-size:12px;color:var(--muted)">17 NorCal · 18 SoCal</p></div>
+  </div>
+</section>
+
+<!-- ============ MARKET ============ -->
+<section class="panel" id="market">
+  <div class="eyebrow">Section 08</div>
+  <h1 style="margin-top:14px">Sacramento Retail Market</h1>
+  <p class="lead" style="margin-top:18px">Q1 2026 figures from CBRE Research. Sacramento totals 93.2M SF of retail inventory; the South Sacramento submarket is 11.0M SF with 7.8% availability — meaning Valley Center's 93% occupancy outperforms the submarket.</p>
+
+  <div class="sp-32"></div>
+
+  <div class="grid-4">
+    <div class="card"><div class="eyebrow">Total Inventory</div><h3 style="margin-top:8px;font-size:30px">93.2M</h3><p style="font-size:12px;color:var(--muted)">Square feet · Sacramento MSA</p></div>
+    <div class="card"><div class="eyebrow">Market Availability</div><h3 style="margin-top:8px;font-size:30px">6.5%</h3><p style="font-size:12px;color:var(--muted)">↑ from prior quarter</p></div>
+    <div class="card"><div class="eyebrow">Avg NNN Rate</div><h3 style="margin-top:8px;font-size:30px">$1.52</h3><p style="font-size:12px;color:var(--muted)">/SF/month · +4.8% YoY</p></div>
+    <div class="card"><div class="eyebrow">Q1 Net Absorption</div><h3 style="margin-top:8px;font-size:30px">-319K</h3><p style="font-size:12px;color:var(--muted)">SF · softened</p></div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="grid-2">
+    <div>
+      <h2>Submarket Availability — Q1 2026</h2>
+      <p class="small" style="margin-top:8px">Subject sits in South Sacramento at 7.8% submarket availability — Valley Center at 93% occupancy beats the submarket implied 92.2%.</p>
+      <div class="sp-20"></div>
+      <div class="bar-row"><div>Orangevale</div><div class="bar-track"><div class="bar-fill" style="width:86%"></div></div><div class="num">17.2%</div></div>
+      <div class="bar-row"><div>Hwy 50 / R. Cordova</div><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div><div class="num">12.3%</div></div>
+      <div class="bar-row"><div>Carmichael</div><div class="bar-track"><div class="bar-fill" style="width:51%"></div></div><div class="num">10.2%</div></div>
+      <div class="bar-row"><div>Arden / Watt / Howe</div><div class="bar-track"><div class="bar-fill" style="width:44%"></div></div><div class="num">8.7%</div></div>
+      <div class="bar-row" style="font-weight:600"><div>South Sacramento <span class="pill amber" style="margin-left:6px">Subject</span></div><div class="bar-track"><div class="bar-fill subj" style="width:39%"></div></div><div class="num">7.8%</div></div>
+      <div class="bar-row"><div>Greenhaven / Pocket</div><div class="bar-track"><div class="bar-fill" style="width:34%"></div></div><div class="num">6.8%</div></div>
+      <div class="bar-row"><div>Northgate / Natomas</div><div class="bar-track"><div class="bar-fill" style="width:28%"></div></div><div class="num">5.6%</div></div>
+      <div class="bar-row"><div>Citrus Heights</div><div class="bar-track"><div class="bar-fill" style="width:23%"></div></div><div class="num">4.6%</div></div>
+      <div class="bar-row"><div>Folsom / El Dorado</div><div class="bar-track"><div class="bar-fill" style="width:16%"></div></div><div class="num">3.1%</div></div>
+      <div class="bar-row"><div>Laguna / Elk Grove</div><div class="bar-track"><div class="bar-fill" style="width:16%"></div></div><div class="num">3.1%</div></div>
+      <div class="bar-row"><div>Rocklin</div><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div><div class="num">2.8%</div></div>
+    </div>
+
+    <div>
+      <h2>South Sacramento Snapshot</h2>
+      <table style="margin-top:18px">
+        <thead><tr><th>Metric</th><th class="r">South Sac</th><th class="r">Sacramento MSA</th></tr></thead>
+        <tbody>
+          <tr><td>Inventory (NRA)</td><td class="r">11.0M SF</td><td class="r">93.2M SF</td></tr>
+          <tr><td>Availability Rate</td><td class="r">7.8%</td><td class="r">6.5%</td></tr>
+          <tr><td>Net Absorption (Q1)</td><td class="r">-78,000 SF</td><td class="r">-319,000 SF</td></tr>
+          <tr><td>Avg Asking NNN</td><td class="r">$1.42 /SF</td><td class="r">$1.52 /SF</td></tr>
+          <tr><td>Q1 Completions</td><td class="r">0 SF</td><td class="r">7,000 SF</td></tr>
+          <tr class="highlight"><td>Valley Center Occupancy</td><td class="r">93%</td><td class="r">~93.5% avg</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sp-32"></div>
+
+      <h3>Notable Q1 2026 Sacramento Sales</h3>
+      <table style="margin-top:14px">
+        <tr><td>TPG RE Finance Trust</td><td>Elk Grove · 241,911 SF</td><td class="r">$67.9M</td></tr>
+        <tr><td>Sutter Family</td><td>Roseville · 36,000 SF</td><td class="r">$8.5M</td></tr>
+        <tr><td>Matthew Fales</td><td>Sacramento · 43,450 SF</td><td class="r">$6.6M</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <h2>Trade Area Demographics</h2>
+  <p class="lead" style="margin-top:14px">Dense, infill demographics. 176,651 residents within 3 miles · 394,869 within 5 miles. 5-mile average household income of $105,687.</p>
+
+  <table style="margin-top:24px">
+    <thead><tr><th>Metric</th><th class="r">1 Mile</th><th class="r">3 Miles</th><th class="r">5 Miles</th></tr></thead>
+    <tbody>
+      <tr><td>2025 Population</td><td class="r">31,560</td><td class="r">176,651</td><td class="r">394,869</td></tr>
+      <tr><td>2030 Projection</td><td class="r">31,706</td><td class="r">177,111</td><td class="r">395,676</td></tr>
+      <tr><td>2025 Households</td><td class="r">9,210</td><td class="r">51,734</td><td class="r">126,522</td></tr>
+      <tr><td>Avg Household Size</td><td class="r">3.41</td><td class="r">3.37</td><td class="r">3.09</td></tr>
+      <tr class="highlight"><td>Avg Household Income</td><td class="r">$82,225</td><td class="r">$86,425</td><td class="r">$105,687</td></tr>
+      <tr><td>Median Household Income</td><td class="r">$66,790</td><td class="r">$71,556</td><td class="r">$84,593</td></tr>
+      <tr><td>2025 Daytime Population</td><td class="r">21,877</td><td class="r">149,113</td><td class="r">340,402</td></tr>
+      <tr><td>2025 Businesses</td><td class="r">290</td><td class="r">3,219</td><td class="r">9,140</td></tr>
+      <tr><td>2025 Employees</td><td class="r">2,216</td><td class="r">31,179</td><td class="r">89,525</td></tr>
+    </tbody>
+  </table>
+
+  <div class="rule"></div>
+
+  <h2>Sacramento County Consumer Spending</h2>
+  <div class="grid-3" style="margin-top:24px">
+    <div class="card"><div class="eyebrow">Food & Alcohol</div><h3 style="margin-top:8px;font-size:36px">$1.4B</h3></div>
+    <div class="card"><div class="eyebrow">Apparel</div><h3 style="margin-top:8px;font-size:36px">$286M</h3></div>
+    <div class="card"><div class="eyebrow">Home</div><h3 style="margin-top:8px;font-size:36px">$4.6B</h3></div>
+    <div class="card"><div class="eyebrow">Transportation</div><h3 style="margin-top:8px;font-size:36px">$1.3B</h3></div>
+    <div class="card"><div class="eyebrow">Health Care</div><h3 style="margin-top:8px;font-size:36px">$829M</h3></div>
+    <div class="card"><div class="eyebrow">Entertainment</div><h3 style="margin-top:8px;font-size:36px">$878M</h3></div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="panel" id="team">
+  <div class="eyebrow">Section 09</div>
+  <h1 style="margin-top:14px">The Team</h1>
+  <p class="lead" style="margin-top:18px">CBRE engagement led by Alex Kozakov and Patrick Wade. Together with their team, they currently represent ~$200M in exclusive retail listings, of which $55M are in escrow. 350+ properties, $2.8B+ closed since 2006.</p>
+
+  <div class="sp-32"></div>
+
+  <div class="grid-2">
+    <div>
+      <h3 class="eyebrow">Engagement Leaders</h3>
+      <div class="sp-20"></div>
+      <div class="person">
+        <div class="avatar">AK</div>
+        <div>
+          <div class="name">Alex Kozakov</div>
+          <div class="title">Executive Vice President · Lic. 01416489</div>
+          <div class="contact">+1 213 613 3031 · alex.kozakov@cbre.com</div>
+          <p style="font-size:13px;margin-top:10px;color:#2a342f">Co-leads one of CBRE's top retail investment teams. Since 2006 partnership with Patrick Wade, sold 350+ properties valued at $2.8B+.</p>
+        </div>
+      </div>
+      <div class="person">
+        <div class="avatar">PW</div>
+        <div>
+          <div class="name">Patrick Wade</div>
+          <div class="title">Executive Vice President · Lic. 01454690</div>
+          <div class="contact">+1 213 613 3071 · patrick.wade@cbre.com</div>
+          <p style="font-size:13px;margin-top:10px;color:#2a342f">Specialist in grocery-anchored centers, strip centers, NNN net-leased and urban redevelopment. Began with Marcus & Millichap in 2004.</p>
+        </div>
+      </div>
+      <div class="person">
+        <div class="avatar">MG</div>
+        <div>
+          <div class="name">Matthew Greenberg</div>
+          <div class="title">First Vice President · Lic. 01968717</div>
+          <div class="contact">+1 213 613 3544 · matthew.greenberg@cbre.com</div>
+        </div>
+      </div>
+      <div class="person">
+        <div class="avatar">BH</div>
+        <div>
+          <div class="name">Bo Henderson</div>
+          <div class="title">Senior Associate · Lic. 02148577</div>
+          <div class="contact">+1 310 363 4659 · bo.henderson@cbre.com</div>
+        </div>
+      </div>
+      <div class="person">
+        <div class="avatar">JW</div>
+        <div>
+          <div class="name">Jack Webber</div>
+          <div class="title">Associate · Lic. 02084640</div>
+          <div class="contact">+1 310 363 4812 · jack.webber@cbre.com</div>
+        </div>
+      </div>
+      <div class="person">
+        <div class="avatar">NS</div>
+        <div>
+          <div class="name">Nick Solomon</div>
+          <div class="title">Associate · Lic. 02231551</div>
+          <div class="contact">+1 310 363 4909 · nick.solomon@cbre.com</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="eyebrow">Local Market Experts · Sacramento</h3>
+      <div class="sp-20"></div>
+      <div class="person">
+        <div class="avatar">JR</div>
+        <div>
+          <div class="name">Jason Read</div>
+          <div class="title">Senior Vice President · Lic. 01341972</div>
+          <div class="contact">+1 916 446 8273 · jason.read@cbre.com</div>
+        </div>
+      </div>
+      <div class="person">
+        <div class="avatar">CC</div>
+        <div>
+          <div class="name">Chris Campbell</div>
+          <div class="title">Executive Vice President · Lic. 01204114</div>
+          <div class="contact">+1 916 446 8200 · chris.campbell@cbre.com</div>
+        </div>
+      </div>
+
+      <div class="sp-32"></div>
+      <h3 class="eyebrow">Debt & Structured Finance</h3>
+      <div class="sp-20"></div>
+      <div class="person">
+        <div class="avatar">BY</div>
+        <div>
+          <div class="name">Bob Ybarra</div>
+          <div class="title">Executive Vice President · Lic. BS-0144861</div>
+          <div class="contact">+1 702 369 4859 · robert.ybarra@cbre.com</div>
+        </div>
+      </div>
+      <div class="person">
+        <div class="avatar">SM</div>
+        <div>
+          <div class="name">Shaun Moothart</div>
+          <div class="title">Executive Vice President · Lic. 01773201</div>
+          <div class="contact">+1 949 509 2111 · shaun.moothart@cbre.com</div>
+        </div>
+      </div>
+
+      <div class="sp-32"></div>
+      <h3 class="eyebrow">Dedicated Team Support</h3>
+      <div class="sp-20"></div>
+      <div class="person">
+        <div class="avatar">VT</div>
+        <div>
+          <div class="name">Vivian Tran</div>
+          <div class="title">Team Director · Lic. 02087179</div>
+          <div class="contact">+1 213 613 3642 · vivian.tran@cbre.com</div>
+        </div>
+      </div>
+      <div class="person">
+        <div class="avatar">MH</div>
+        <div>
+          <div class="name">Mano Handian</div>
+          <div class="title">Senior Marketing Specialist</div>
+          <div class="contact">+1 818 502 6734 · manuel.handian@cbre.com</div>
+        </div>
+      </div>
+      <div class="person">
+        <div class="avatar">AS</div>
+        <div>
+          <div class="name">Artem Selin</div>
+          <div class="title">Financial Analyst</div>
+          <div class="contact">+1 213 910 5001 · artem.selin@cbre.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div style="max-width:1400px;margin:0 auto">
+    <div class="brand" style="justify-content:center;color:var(--cream)"><span class="dot"></span>VALLEY SHOPPING CENTER · 4551–4701 MACK RD · SACRAMENTO, CA 95823</div>
+    <div style="margin-top:14px;opacity:0.65">Confidential Broker Opinion of Value · Prepared by CBRE Capital Markets · May 2026</div>
+    <div style="margin-top:8px;opacity:0.5;font-size:11px">Prepared for Valley Center Retail Associates, LLC (Citivest Commercial). The information contained herein has been obtained from sources deemed reliable, but is not guaranteed.</div>
+  </div>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(t => {
+    t.addEventListener('click', () => {
+      const id = t.dataset.tab;
+      tabs.forEach(x => x.classList.toggle('active', x === t));
+      panels.forEach(p => p.classList.toggle('active', p.id === id));
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+</script>
+
+</body>
+</html>
